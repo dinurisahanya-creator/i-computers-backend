@@ -23,7 +23,7 @@ export async function createProduct(req, res) {
 }
 
 export async function getAllProducts(req, res) {
-
+    console.log("Fetching all products");
     try {
         if(isAdmin(req)){
 
