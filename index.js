@@ -1,3 +1,4 @@
+import 'dotenv/config'
 import express from 'express'
 import mongoose from 'mongoose'
 import userRouter from './routes/userRouter.js'
@@ -6,7 +7,7 @@ import productRouter from './routes/productRouter.js'
 import dotenv from 'dotenv'
 import cors from 'cors'
 dotenv.config()
-
+console.log("Checking URI:", process.env.MONGO_URI);
 const mongoUri = process.env.MONGO_URI
 
 mongoose.connect(mongoUri).then(
@@ -14,7 +15,7 @@ mongoose.connect(mongoUri).then(
         console.log("Connected to MongoDB")
     }
 ).catch(
-    ()=>{
+    (err)=>{
         console.log("Error connecting to MongoDB")
     }
 )
