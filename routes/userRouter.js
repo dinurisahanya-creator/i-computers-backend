@@ -1,9 +1,12 @@
 import express from 'express';
 import { createUser, loginUser } from '../controllers/userController.js';
 
-const userRouter = express.Router()
+const userRouter = express.Router();
 
-userRouter.post("/" , createUser)
-userRouter.post("/login" , loginUser)
+// Register route එක පැහැදිලිව දාන්න
+userRouter.post("/register", createUser); 
 
-export default userRouter
+// Login route එක
+userRouter.post("/login", loginUser);
+
+export default userRouter;

@@ -63,7 +63,8 @@ export async function loginUser(req,res){
                 isBlocked : user.isBlocked
             }
 
-            const token = jwt.sign(userInfo , process.env.JWT_SECRET)
+            const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: '1h' });
+            console.log("Generated Token:", token);
 
             res.json({ token : token , isAdmin : user.isAdmin });
 
